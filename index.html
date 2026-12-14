@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:search" content="Clout n Cash is a one-person influencer marketing agency that connects brands with creators and manages campaigns from brief to report. Includes a markup calculator, services, and contact forms for brands and creators.">
+<title>Clout n Cash | Influencer campaigns, handled end to end</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #14171c;
+    --ink-soft: #4a5159;
+    --paper: #eef3ec;
+    --paper-2: #e2eadf;
+    --card: #fbfdfa;
+    --green: #0e4a36;
+    --green-2: #0a3728;
+    --pink: #ff3d7f;
+    --line: #c9d6c8;
+    --focus: #0e4a36;
+    --radius: 6px;
+    --display: "Instrument Serif", Georgia, "Times New Roman", serif;
+    --body: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--paper);
+  }
+  img, svg { display: block; max-width: 100%; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 3px; }
+  .wrap { width: min(1120px, 92%); margin-inline: auto; }
+  h1, h2, h3 { margin: 0; line-height: 1.1; }
+  p { margin: 0; }
+  .skip {
+    position: absolute; left: -9999px; top: 8px; background: var(--ink); color: #fff;
+    padding: 8px 12px; border-radius: 4px; z-index: 100;
+  }
+  .skip:focus { left: 8px; }
+
+  /* Header */
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
+  .brand { font-weight: 800; font-size: 19px; text-decoration: none; letter-spacing: -0.01em; }
+  .brand span { color: var(--pink); }
+  .nav-links { display: flex; gap: 22px; align-items: center; }
+  .nav-links a { text-decoration: none; font-size: 15px; font-weight: 500; color: var(--ink-soft); }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-cta {
+    background: var(--ink); color: #fff !important; padding: 9px 16px; border-radius: 999px;
+    font-weight: 600 !important;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-block; border: 0; cursor: pointer; text-decoration: none;
+    font: inherit; font-weight: 700; font-size: 16px;
+    padding: 14px 22px; border-radius: 999px;
+    background: var(--pink); color: var(--ink);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover { box-shadow: 0 6px 0 var(--ink); transform: translateY(-2px); }
+  .btn:active { transform: translateY(0); box-shadow: none; }
+  .btn-ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+  .btn-ghost:hover { box-shadow: inset 0 0 0 2px var(--ink), 0 6px 0 var(--ink); }
+
+  /* Hero */
+  .hero { padding: 72px 0 88px; }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 56px; align-items: center; }
+  .hero h1 {
+    font-family: var(--display); font-weight: 400;
+    font-size: clamp(44px, 6.4vw, 80px); letter-spacing: -0.02em; line-height: 1;
+  }
+  .hero h1 em { font-style: italic; }
+  .lede { margin-top: 24px; font-size: 19px; color: var(--ink-soft); max-width: 36ch; }
+  .hero-actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
+
+  .ledger {
+    background: var(--card);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+    padding: 28px 28px 24px;
+    box-shadow: 10px 10px 0 var(--green);
+    font-variant-numeric: tabular-nums;
+  }
+  .ledger h2 { font-family: var(--display); font-weight: 400; font-size: 30px; }
+  .ledger-note { font-size: 14px; color: var(--ink-soft); margin-top: 4px; }
+  .ledger-rows { margin: 22px 0 0; padding: 0; list-style: none; }
+  .ledger-rows li {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+    padding: 14px 0; border-bottom: 1px dashed var(--line);
+  }
+  .ledger-rows li:last-child { border-bottom: 0; }
+  .ledger-rows .label { font-weight: 500; }
+  .ledger-rows .label small { display: block; font-size: 13px; color: var(--ink-soft); font-weight: 400; }
+  .ledger-rows .amount { font-size: 24px; font-weight: 700; }
+  .ledger-rows .keep { color: var(--green); }
+  .ledger-total {
+    margin-top: 10px; padding-top: 16px; border-top: 2px solid var(--ink);
+    display: flex; justify-content: space-between; font-weight: 700;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ledger-rows li { animation: rise .5s ease both; }
+    .ledger-rows li:nth-child(2) { animation-delay: .12s; }
+    .ledger-rows li:nth-child(3) { animation-delay: .24s; }
+    @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  }
+
+  /* Sections */
+  section { padding: 88px 0; }
+  .section-head { max-width: 640px; margin-bottom: 48px; }
+  .section-head h2 { font-family: var(--display); font-weight: 400; font-size: clamp(34px, 4.4vw, 52px); letter-spacing: -0.015em; }
+  .section-head p { margin-top: 14px; color: var(--ink-soft); font-size: 18px; }
+
+  .band { background: var(--green); color: #f1f6f0; }
+  .band .section-head p { color: #c3d8cb; }
+
+  /* How it works */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 2px solid var(--ink); counter-reset: step; }
+  .step { padding: 24px 22px 0 0; }
+  .step h3 { font-size: 19px; font-weight: 700; margin-bottom: 8px; }
+  .step p { color: var(--ink-soft); font-size: 15px; }
+  .step::before { content: counter(step, decimal-leading-zero); counter-increment: step; display: block; font-weight: 700; font-size: 14px; color: var(--pink); margin-bottom: 14px; }
+
+  /* Services */
+  .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .service {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 28px;
+  }
+  .service h3 { font-size: 22px; font-weight: 700; }
+  .service p { margin-top: 10px; color: var(--ink-soft); font-size: 15px; }
+  .service ul { margin: 16px 0 0; padding-left: 18px; font-size: 15px; }
+  .service li { margin-bottom: 6px; }
+
+  /* Calculator */
+  .calc-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+  .field { display: grid; gap: 8px; margin-bottom: 22px; }
+  .field label { font-weight: 600; font-size: 15px; }
+  .field input, .field select, .field textarea {
+    font: inherit; font-size: 17px; color: var(--ink);
+    background: var(--card); border: 2px solid var(--ink); border-radius: var(--radius);
+    padding: 12px 14px; width: 100%;
+  }
+  .field .hint { font-size: 13px; color: var(--ink-soft); }
+  .seg { display: flex; gap: 8px; flex-wrap: wrap; }
+  .seg input { position: absolute; opacity: 0; pointer-events: none; }
+  .seg label {
+    font-weight: 600; font-size: 15px; cursor: pointer;
+    padding: 10px 16px; border: 2px solid var(--ink); border-radius: 999px; background: var(--card);
+  }
+  .seg input:checked + label { background: var(--ink); color: #fff; }
+  .seg input:focus-visible + label { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .result {
+    background: var(--ink); color: #fff; border-radius: var(--radius); padding: 28px;
+  }
+  .result dl { margin: 0; display: grid; gap: 18px; }
+  .result dt { font-size: 14px; color: #b9c2bc; }
+  .result dd { margin: 2px 0 0; font-size: 34px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .result .you dd { color: var(--pink); }
+  .result p { margin-top: 22px; font-size: 14px; color: #b9c2bc; }
+
+  /* FAQ */
+  .faq { max-width: 760px; }
+  details { border-top: 1px solid var(--line); padding: 20px 0; }
+  details:last-child { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; font-weight: 700; font-size: 18px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-weight: 500; font-size: 24px; line-height: 1; color: var(--pink); }
+  details[open] summary::after { content: "−"; }
+  details p { margin-top: 12px; color: var(--ink-soft); font-size: 16px; max-width: 64ch; }
+
+  /* Contact */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 56px; align-items: start; }
+  .tabs { display: inline-flex; border: 2px solid var(--ink); border-radius: 999px; padding: 4px; margin-bottom: 28px; background: var(--card); }
+  .tab {
+    font: inherit; font-weight: 700; font-size: 15px; border: 0; background: transparent; cursor: pointer;
+    padding: 10px 18px; border-radius: 999px; color: var(--ink);
+  }
+  .tab[aria-selected="true"] { background: var(--ink); color: #fff; }
+  .panel[hidden] { display: none; }
+  .form-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px;
+  }
+  .form-card .btn { width: 100%; text-align: center; margin-top: 8px; }
+  .fine { font-size: 13px; color: var(--ink-soft); margin-top: 14px; }
+  .contact-info { color: var(--ink-soft); }
+  .contact-info p + p { margin-top: 16px; }
+  .contact-info strong { color: var(--ink); display: block; }
+  .status { margin-top: 14px; font-weight: 600; color: var(--green); min-height: 1.5em; }
+
+  /* Footer */
+  footer { padding: 40px 0; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-soft); }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+  /* Responsive */
+  @media (max-width: 960px) {
+    .hero-grid, .calc-wrap, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .steps .step { padding-bottom: 28px; }
+    .services { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .nav-links a:not(.nav-cta) { display: none; }
+    .steps { grid-template-columns: 1fr; }
+    section { padding: 64px 0; }
+    .hero { padding: 48px 0 64px; }
+    .ledger { box-shadow: 6px 6px 0 var(--green); }
+    .ledger-rows .amount { font-size: 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+  body { padding-bottom: env(safe-area-inset-bottom, 0px); }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <nav class="wrap nav" aria-label="Main">
+    <a class="brand" href="#top">Clout <span>n</span> Cash</a>
+    <div class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#services">Services</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a class="nav-cta" href="#contact">Get in touch</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top" style="padding-bottom:88px">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Creator campaigns, <em>handled</em> from brief to report.</h1>
+      <p class="lede">Clout n Cash finds the right creators for your brand, negotiates their rates, manages the content, and shows you what it earned. You deal with one person.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#contact">Plan a campaign</a>
+        <a class="btn btn-ghost" href="#how">See how it works</a>
+      </div>
+    </div>
+
+    <aside class="ledger" aria-labelledby="ledger-title">
+      <h2 id="ledger-title">A sample campaign</h2>
+      <p class="ledger-note">Every rupee is shown before you agree to anything.</p>
+      <ul class="ledger-rows">
+        <li>
+          <span class="label">Brand pays<small>Total for 5 creators, 10 Reels</small></span>
+          <span class="amount">₹46,000</span>
+        </li>
+        <li>
+          <span class="label">Creators receive<small>Paid directly to each creator</small></span>
+          <span class="amount">₹40,000</span>
+        </li>
+        <li>
+          <span class="label">Clout n Cash keeps<small>Covers sourcing, briefs, and reporting</small></span>
+          <span class="amount keep">₹6,000</span>
+        </li>
+      </ul>
+      <div class="ledger-total"><span>Brand's total</span><span>₹46,000, no hidden fees</span></div>
+    </aside>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>How a campaign runs</h2>
+      <p>Four steps, one contact, and no chasing creators for updates.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <h3>Share your brief</h3>
+        <p>Tell us your product, goal, budget, and timeline. We reply within two working days.</p>
+      </div>
+      <div class="step">
+        <h3>We pick the creators</h3>
+        <p>You approve a shortlist with audience data, past work, and a clear price for each creator.</p>
+      </div>
+      <div class="step">
+        <h3>Content gets reviewed</h3>
+        <p>Creators send drafts. You approve them before anything goes live.</p>
+      </div>
+      <div class="step">
+        <h3>You get the report</h3>
+        <p>Reach, engagement, clicks, and sales, sent within a week of the last post.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>What we run</h2>
+      <p>Pick one service or combine them. Every package starts with a fixed price.</p>
+    </div>
+    <div class="services">
+      <article class="service">
+        <h3>Creator campaigns</h3>
+        <p>A set of creators posting Reels or stories for a launch, sale, or awareness push.</p>
+        <ul>
+          <li>3 to 15 creators</li>
+          <li>Briefing and contracts included</li>
+          <li>Usage rights agreed in writing</li>
+        </ul>
+      </article>
+      <article class="service">
+        <h3>UGC content</h3>
+        <p>Creators film product videos and photos you can use in your own ads and store pages.</p>
+        <ul>
+          <li>Raw files delivered to you</li>
+          <li>Usage period set upfront</li>
+          <li>Best for D2C and product brands</li>
+        </ul>
+      </article>
+      <article class="service">
+        <h3>Monthly retainer</h3>
+        <p>Ongoing creator work each month, with a fixed set of posts and one monthly report.</p>
+        <ul>
+          <li>Creator roster maintained for you</li>
+          <li>Priority scheduling</li>
+          <li>Best for brands running campaigns often</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" style="background: var(--paper-2);">
+  <div class="wrap calc-wrap">
+    <div>
+      <div class="section-head" style="margin-bottom:28px">
+        <h2>Simple pricing</h2>
+        <p>Creators are paid their full rate. Our fee is a fixed percentage added on top, and it's shown on every quote.</p>
+      </div>
+      <p style="color:var(--ink-soft); max-width:46ch;">Most campaigns use a 15% management fee. Retainers are priced per month and can be lower per post. Enter a creator's rate on the right to see what it would cost you.</p>
+    </div>
+
+    <div>
+      <div class="field">
+        <label for="fee">Creator's fee (₹)</label>
+        <input id="fee" type="number" min="0" step="500" value="40000" inputmode="numeric">
+        <span class="hint">Use the amount the creator quoted you.</span>
+      </div>
+      <fieldset style="border:0; padding:0; margin:0 0 22px;">
+        <legend style="font-weight:600; font-size:15px; margin-bottom:8px;">Management fee</legend>
+        <div class="seg">
+          <input type="radio" id="m10" name="margin" value="0.10"><label for="m10">10%</label>
+          <input type="radio" id="m15" name="margin" value="0.15" checked><label for="m15">15%</label>
+          <input type="radio" id="m20" name="margin" value="0.20"><label for="m20">20%</label>
+        </div>
+      </fieldset>
+      <div class="result" aria-live="polite">
+        <dl>
+          <div>
+            <dt>Brand pays</dt>
+            <dd id="out-brand">₹46,000</dd>
+          </div>
+          <div class="you">
+            <dt>Clout n Cash fee</dt>
+            <dd id="out-fee">₹6,000</dd>
+          </div>
+        </dl>
+        <p>The creator receives their full fee. Final prices depend on deliverables, usage rights, and campaign size.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Questions</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Do you take a deposit before starting?</summary>
+        <p>Yes. Brands pay 50% when the campaign is confirmed and the balance after the final report. Creators are paid after their content is approved, so no one waits on money they've already earned.</p>
+      </details>
+      <details>
+        <summary>Can I choose which creators work with me?</summary>
+        <p>Always. We send a shortlist with audience data and rates, and nothing goes ahead without your approval.</p>
+      </details>
+      <details>
+        <summary>Are sponsored posts labelled correctly?</summary>
+        <p>Yes. Every creator must mark sponsored content as paid partnership or with #ad, in line with ASCI guidelines in India. We check this before anything goes live.</p>
+      </details>
+      <details>
+        <summary>I'm a creator. Do I need a minimum follower count?</summary>
+        <p>No fixed minimum. We look at engagement, audience location, and content quality. Micro creators with an active, local audience are often a better fit than large accounts.</p>
+      </details>
+      <details>
+        <summary>Do you work outside India?</summary>
+        <p>Mostly, we work with brands and creators in India. Tell us where your audience is and we'll confirm whether we can help.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="background: var(--paper-2);">
+  <div class="wrap contact-grid">
+    <div class="contact-info">
+      <div class="section-head" style="margin-bottom:28px">
+        <h2>Let's talk</h2>
+        <p>Brands and creators can both get in touch here. We reply within two working days.</p>
+      </div>
+      <p><strong>Email</strong>cloutncash@gmail.com</p>
+      <p><strong>Hours</strong>Monday to Saturday, 10am to 7pm IST</p>
+      <p><strong>Based in</strong>Mumbai, India</p>
+    </div>
+
+    <div>
+      <div class="tabs" role="tablist" aria-label="Choose who you are">
+        <button class="tab" role="tab" id="tab-brand" aria-selected="true" aria-controls="panel-brand" data-tab="brand">I'm a brand</button>
+        <button class="tab" role="tab" id="tab-creator" aria-selected="false" aria-controls="panel-creator" data-tab="creator" tabindex="-1">I'm a creator</button>
+      </div>
+
+      <div class="form-card panel" id="panel-brand" role="tabpanel" aria-labelledby="tab-brand">
+        <form data-kind="Brand" novalidate>
+          <div class="field">
+            <label for="b-name">Your name</label>
+            <input id="b-name" name="name" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="b-brand">Brand name</label>
+            <input id="b-brand" name="brand" autocomplete="organization" required>
+          </div>
+          <div class="field">
+            <label for="b-email">Email</label>
+            <input id="b-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="b-budget">Rough budget</label>
+            <select id="b-budget" name="budget">
+              <option>Under ₹50,000</option>
+              <option selected>₹50,000 to ₹2,00,000</option>
+              <option>₹2,00,000 and above</option>
+              <option>Not sure yet</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="b-msg">What do you want to achieve?</label>
+            <textarea id="b-msg" name="message" rows="4" placeholder="For example: launch a new skincare line in Mumbai, 8 creators, 3 weeks"></textarea>
+          </div>
+          <button class="btn" type="submit">Send brief</button>
+          <p class="fine">Your details are only used to reply to this enquiry.</p>
+          <p class="status" role="status"></p>
+        </form>
+      </div>
+
+      <div class="form-card panel" id="panel-creator" role="tabpanel" aria-labelledby="tab-creator" hidden>
+        <form data-kind="Creator" novalidate>
+          <div class="field">
+            <label for="c-name">Your name</label>
+            <input id="c-name" name="name" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="c-handle">Main Instagram or YouTube handle</label>
+            <input id="c-handle" name="handle" placeholder="@yourhandle" required>
+          </div>
+          <div class="field">
+            <label for="c-email">Email</label>
+            <input id="c-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="c-niche">Niche and audience</label>
+            <input id="c-niche" name="niche" placeholder="For example: skincare, 18 to 28, mostly Mumbai">
+          </div>
+          <div class="field">
+            <label for="c-rate">Your usual rate per post (₹)</label>
+            <input id="c-rate" name="rate" inputmode="numeric">
+          </div>
+          <button class="btn" type="submit">Join the roster</button>
+          <p class="fine">Joining the roster doesn't commit you to any campaign.</p>
+          <p class="status" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> Clout n Cash</span>
+    <span>Influencer campaigns, run solo.</span>
+  </div>
+</footer>
+
+<script>
+  // Year in footer
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Brand / creator tabs
+  const tabs = document.querySelectorAll('[role="tab"]');
+  function selectTab(tab) {
+    tabs.forEach(t => {
+      const active = t === tab;
+      t.setAttribute('aria-selected', active);
+      t.tabIndex = active ? 0 : -1;
+      document.getElementById('panel-' + t.dataset.tab).hidden = !active;
+    });
+    tab.focus();
+  }
+  tabs.forEach(t => {
+    t.addEventListener('click', () => selectTab(t));
+    t.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        const next = t === tabs[0] ? tabs[1] : tabs[0];
+        selectTab(next);
+      }
+    });
+  });
+
+  // Markup calculator
+  const feeInput = document.getElementById('fee');
+  const formatINR = n => '₹' + Math.round(n).toLocaleString('en-IN');
+  function calc() {
+    const fee = Math.max(0, parseFloat(feeInput.value) || 0);
+    const margin = parseFloat(document.querySelector('input[name="margin"]:checked').value);
+    const ourFee = fee * margin;
+    document.getElementById('out-brand').textContent = formatINR(fee + ourFee);
+    document.getElementById('out-fee').textContent = formatINR(ourFee);
+  }
+  feeInput.addEventListener('input', calc);
+  document.querySelectorAll('input[name="margin"]').forEach(r => r.addEventListener('change', calc));
+  calc();
+
+  // Forms: validate, then open an email draft with the details filled in
+  const EMAIL = 'cloutncash@gmail.com';
+  document.querySelectorAll('form[data-kind]').forEach(form => {
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const status = form.querySelector('.status');
+      const invalid = [...form.querySelectorAll('[required]')].find(el => !el.value.trim() || (el.type === 'email' && !el.checkValidity()));
+      if (invalid) {
+        status.style.color = '#b3261e';
+        status.textContent = 'Please fill in ' + (invalid.labels[0]?.textContent.toLowerCase() || 'the required fields') + '.';
+        invalid.focus();
+        return;
+      }
+      const data = new FormData(form);
+      const kind = form.dataset.kind;
+      const lines = [...data.entries()].map(([k, v]) => k + ': ' + v).join('\n');
+      const subject = encodeURIComponent('New ' + kind.toLowerCase() + ' enquiry: ' + (data.get('brand') || data.get('name') || ''));
+      const body = encodeURIComponent(lines);
+      status.style.color = '';
+      status.textContent = 'Opening your email app with your details. If nothing opens, email ' + EMAIL + ' directly.';
+      window.location.href = 'mailto:' + EMAIL + '?subject=' + subject + '&body=' + body;
+    });
+  });
+</script>
+</body>
+</html>
